@@ -1,0 +1,442 @@
+{
+  "clinic": {
+    "id": "aet-sheikh-zayed",
+    "name": "AET Clinics",
+    "address": "Sheikh Zayed City, Giza, Egypt",
+    "phone": "+20 1002334562"
+  },
+  "doctors": [
+    {
+      "id": "ahmed",
+      "slug": "neurosurgery",
+      "nameEn": "Dr. Ahmed Nageeb Taha",
+      "nameAr": "د. أحمد نجيب طه",
+      "titleEn": "Consultant Neurosurgeon",
+      "titleAr": "استشاري جراحة المخ والأعصاب",
+      "specialty": "Neurosurgery & Spine",
+      "phone": "+20 1002334562",
+      "whatsapp": "https://wa.me/201002334562",
+      "consultationFeeEgp": 900,
+      "clinicId": "aet-sheikh-zayed"
+    },
+    {
+      "id": "ebrahim",
+      "slug": "psychiatry",
+      "nameEn": "Dr. Ebrahim Taha",
+      "nameAr": "د. إبراهيم طه",
+      "titleEn": "Consultant Psychiatrist",
+      "titleAr": "استشاري الطب النفسي",
+      "specialty": "Psychiatry & Mental Health",
+      "phone": "+20 1015765546",
+      "whatsapp": "https://wa.me/201015765546",
+      "consultationFeeEgp": 1000,
+      "clinicId": "aet-sheikh-zayed"
+    }
+  ],
+  "patients": [
+    {
+      "id": "john-doe",
+      "doctorId": "ahmed",
+      "initials": "JD",
+      "name": "John Doe",
+      "age": 46,
+      "gender": "Male",
+      "dob": "05/12/1980",
+      "phone": "+20 100 123 4567",
+      "email": "john.doe@example.com",
+      "condition": "Lumbar Disc Herniation (L4-L5)",
+      "lastVisit": "Aug 2, 2026",
+      "status": "Post-Op Follow-up",
+      "notes": [
+        {
+          "title": "Initial Consultation",
+          "author": "Dr. Ahmed Nageeb Taha",
+          "body": "Patient presented with severe chronic lower back pain radiating down left L5 dermatome. Positive straight leg raise at 40 degrees. Prescribed high-resolution lumbosacral spine MRI."
+        },
+        {
+          "title": "Diagnostic MRI Uploaded",
+          "author": "Dr. Ahmed Nageeb Taha",
+          "body": "Revealed paracentral disc herniation at L4-L5 with nerve root compression. Scheduled minimally invasive microdiscectomy.",
+          "attachmentLabel": "Lumbar_MRI.jpg (PACS High-Res)"
+        }
+      ],
+      "prescriptions": [
+        {
+          "medication": "Pregabalin 75 mg",
+          "dosage": "1 capsule at bedtime",
+          "instructions": "Continue for 14 days for neuropathic radicular relief.",
+          "prescribedBy": "Dr. Ahmed Nageeb Taha",
+          "prescribedAt": "Aug 2, 2026"
+        }
+      ]
+    },
+    {
+      "id": "sarah-ahmed",
+      "doctorId": "ahmed",
+      "initials": "SA",
+      "name": "Sarah Ahmed",
+      "age": 38,
+      "gender": "Female",
+      "dob": "18/04/1988",
+      "phone": "+20 102 987 6543",
+      "email": "sarah.ahmed@example.com",
+      "condition": "Cervical Spinal Stenosis",
+      "lastVisit": "Jul 28, 2026",
+      "status": "Under Assessment",
+      "notes": [
+        {
+          "title": "Cervical Radiculopathy Evaluation",
+          "author": "Dr. Ahmed Nageeb Taha",
+          "body": "Intermittent tingling along C6 distribution with preserved motor power (5/5). Reviewing dynamic flexion/extension radiographs prior to finalizing conservative vs surgical plan."
+        }
+      ],
+      "prescriptions": []
+    },
+    {
+      "id": "mahmoud-khalil",
+      "doctorId": "ahmed",
+      "initials": "MK",
+      "name": "Mahmoud Khalil",
+      "age": 52,
+      "gender": "Male",
+      "dob": "11/09/1974",
+      "phone": "+20 111 555 4321",
+      "email": "mahmoud.khalil@example.com",
+      "condition": "Carpal Tunnel Syndrome (Bilateral)",
+      "lastVisit": "Jun 14, 2026",
+      "status": "Conservative Therapy",
+      "notes": [
+        {
+          "title": "EMG & Nerve Conduction Review",
+          "author": "Dr. Ahmed Nageeb Taha",
+          "body": "Moderate median nerve entrapment bilaterally. Trialing nocturnal wrist splinting for 6 weeks before considering endoscopic release."
+        }
+      ],
+      "prescriptions": []
+    },
+    {
+      "id": "layla-hassan",
+      "doctorId": "ahmed",
+      "initials": "LH",
+      "name": "Layla Hassan",
+      "age": 29,
+      "gender": "Female",
+      "dob": "03/02/1997",
+      "phone": "+20 122 333 9988",
+      "email": "layla.hassan@example.com",
+      "condition": "Vestibular Schwannoma",
+      "lastVisit": "May 20, 2026",
+      "status": "Routine Surveillance",
+      "notes": [
+        {
+          "title": "Annual Cranial MRI Surveillance",
+          "author": "Dr. Ahmed Nageeb Taha",
+          "body": "Stable intracanalicular lesion (<10 mm), hearing preserved. Repeat contrast MRI scheduled in 12 months."
+        }
+      ],
+      "prescriptions": []
+    },
+    {
+      "id": "nadia-mansour",
+      "doctorId": "ebrahim",
+      "initials": "NM",
+      "name": "Nadia Mansour",
+      "age": 34,
+      "gender": "Female",
+      "dob": "22/07/1992",
+      "phone": "+20 109 441 2201",
+      "email": "nadia.mansour@example.com",
+      "condition": "Generalized Anxiety & Panic",
+      "lastVisit": "Aug 1, 2026",
+      "status": "30-Day Roadmap · Day 1",
+      "notes": [
+        {
+          "title": "45-Minute Psychiatric Assessment",
+          "author": "Dr. Ebrahim Taha",
+          "body": "GAD-7 baseline 15. Initiated written 30-day care plan combining structured CBT breathing protocols and sleep hygiene."
+        }
+      ],
+      "prescriptions": []
+    },
+    {
+      "id": "kareem-adel",
+      "doctorId": "ebrahim",
+      "initials": "KA",
+      "name": "Kareem Adel",
+      "age": 41,
+      "gender": "Male",
+      "dob": "09/11/1985",
+      "phone": "+20 106 882 3100",
+      "email": "kareem.adel@example.com",
+      "condition": "Major Depressive Episode",
+      "lastVisit": "Jul 26, 2026",
+      "status": "30-Day Roadmap · Week 2",
+      "notes": [
+        {
+          "title": "Week 2 Progress Review",
+          "author": "Dr. Ebrahim Taha",
+          "body": "PHQ-9 improved from 18 to 11. Sleep continuity improving; patient consented to optional family psychoeducation session at Week 4."
+        }
+      ],
+      "prescriptions": [
+        {
+          "medication": "Escitalopram 10 mg",
+          "dosage": "1 tablet every morning",
+          "instructions": "Review tolerability and mood response at Week 4 assessment.",
+          "prescribedBy": "Dr. Ebrahim Taha",
+          "prescribedAt": "Jul 26, 2026"
+        }
+      ]
+    }
+  ],
+  "appointments": [
+    {
+      "referenceCode": "AET-104210",
+      "doctorId": "ahmed",
+      "patientId": "john-doe",
+      "patientName": "John Doe",
+      "phone": "+20 100 123 4567",
+      "email": "john.doe@example.com",
+      "specialty": "neurosurgery",
+      "format": "IN_PERSON",
+      "visitReason": "Follow-up Visit",
+      "dateStr": "2026-11-28",
+      "timeSlot": "morning",
+      "timeLabel": "10:00 AM",
+      "notes": "Post-op Lumbar MRI Review (L4-L5 Microdiscectomy)",
+      "status": "CONFIRMED",
+      "source": "CLINIC_DESK"
+    },
+    {
+      "referenceCode": "AET-104211",
+      "doctorId": "ahmed",
+      "patientId": "sarah-ahmed",
+      "patientName": "Sarah Ahmed",
+      "phone": "+20 102 987 6543",
+      "email": "sarah.ahmed@example.com",
+      "specialty": "neurosurgery",
+      "format": "VIRTUAL",
+      "visitReason": "First Consultation",
+      "dateStr": "2026-11-28",
+      "timeSlot": "morning",
+      "timeLabel": "11:30 AM",
+      "notes": "Initial Consultation: Cervical Spinal Stenosis & Radiculopathy",
+      "status": "AWAITING_CHECKIN",
+      "source": "WEB_BOOKING"
+    },
+    {
+      "referenceCode": "AET-104212",
+      "doctorId": "ahmed",
+      "patientId": "mahmoud-khalil",
+      "patientName": "Mahmoud Khalil",
+      "phone": "+20 111 555 4321",
+      "email": "mahmoud.khalil@example.com",
+      "specialty": "neurosurgery",
+      "format": "IN_PERSON",
+      "visitReason": "First Consultation",
+      "dateStr": "2026-11-28",
+      "timeSlot": "afternoon",
+      "timeLabel": "01:00 PM",
+      "notes": "Peripheral Nerve: Carpal Tunnel Syndrome Assessment",
+      "status": "COMPLETED",
+      "source": "CLINIC_DESK"
+    },
+    {
+      "referenceCode": "AET-209101",
+      "doctorId": "ebrahim",
+      "patientId": "nadia-mansour",
+      "patientName": "Nadia Mansour",
+      "phone": "+20 109 441 2201",
+      "email": "nadia.mansour@example.com",
+      "specialty": "psychiatry",
+      "format": "VIRTUAL",
+      "visitReason": "First Consultation",
+      "dateStr": "2026-11-28",
+      "timeSlot": "afternoon",
+      "timeLabel": "02:30 PM",
+      "notes": "45-min Comprehensive Assessment: Generalized Anxiety & Sleep Disruption",
+      "status": "COMPLETED",
+      "source": "WEB_BOOKING"
+    },
+    {
+      "referenceCode": "AET-209102",
+      "doctorId": "ebrahim",
+      "patientId": "kareem-adel",
+      "patientName": "Kareem Adel",
+      "phone": "+20 106 882 3100",
+      "email": "kareem.adel@example.com",
+      "specialty": "psychiatry",
+      "format": "IN_PERSON",
+      "visitReason": "Follow-up Visit",
+      "dateStr": "2026-11-28",
+      "timeSlot": "evening",
+      "timeLabel": "05:30 PM",
+      "notes": "Week 2 Follow-up: CBT Progress & Pharmacotherapy Response Review",
+      "status": "CONFIRMED",
+      "source": "CLINIC_DESK"
+    }
+  ],
+  "records": [
+    {
+      "doctorId": "ahmed",
+      "patientId": "john-doe",
+      "title": "Post-op Lumbar MRI (Sagittal & Axial T1/T2)",
+      "type": "Imaging / MRI",
+      "icon": "fa-solid fa-file-image text-sky-600",
+      "dateLabel": "Aug 2, 2026",
+      "sizeLabel": "24.5 MB",
+      "status": "Verified",
+      "summary": "High-resolution lumbosacral MRI demonstrating L4-L5 paracentral disc protrusion with mild left lateral recess narrowing."
+    },
+    {
+      "doctorId": "ahmed",
+      "patientId": "sarah-ahmed",
+      "title": "Cervical Spine Dynamic X-Rays (Flexion/Extension)",
+      "type": "Radiology",
+      "icon": "fa-solid fa-x-ray text-purple-600",
+      "dateLabel": "Jul 28, 2026",
+      "sizeLabel": "12.8 MB",
+      "status": "Reviewed",
+      "summary": "Dynamic cervical views confirming preserved alignment with mild C5-C6 disc space narrowing and no overt instability."
+    },
+    {
+      "doctorId": "ahmed",
+      "patientId": "john-doe",
+      "title": "Routine Complete Blood Count & Coagulation Profile",
+      "type": "Lab Report",
+      "icon": "fa-solid fa-file-pdf text-red-500",
+      "dateLabel": "Jul 14, 2026",
+      "sizeLabel": "1.2 MB",
+      "status": "Normal",
+      "summary": "Pre-operative hematology and coagulation screen within reference limits; cleared for minimally invasive spine intervention."
+    },
+    {
+      "doctorId": "ahmed",
+      "patientId": "mahmoud-khalil",
+      "title": "Electromyography (EMG) & Nerve Conduction Study",
+      "type": "Diagnostic Study",
+      "icon": "fa-solid fa-file-waveform text-amber-500",
+      "dateLabel": "Jun 14, 2026",
+      "sizeLabel": "3.7 MB",
+      "status": "Confirmed",
+      "summary": "Prolonged distal sensory and motor latencies across both carpal tunnels consistent with moderate bilateral median neuropathy."
+    },
+    {
+      "doctorId": "ebrahim",
+      "patientId": "nadia-mansour",
+      "title": "Baseline GAD-7 & 30-Day Psychiatric Care Plan",
+      "type": "Assessment",
+      "icon": "fa-solid fa-clipboard-check text-emerald-600",
+      "dateLabel": "Aug 1, 2026",
+      "sizeLabel": "640 KB",
+      "status": "Verified",
+      "summary": "Structured baseline symptom inventory and written 30-day treatment roadmap with weekly CBT milestones."
+    },
+    {
+      "doctorId": "ebrahim",
+      "patientId": "kareem-adel",
+      "title": "Week 2 PHQ-9 Mood Trajectory & Sleep Log",
+      "type": "Assessment",
+      "icon": "fa-solid fa-chart-line text-sky-600",
+      "dateLabel": "Jul 26, 2026",
+      "sizeLabel": "520 KB",
+      "status": "Reviewed",
+      "summary": "Significant 7-point reduction on PHQ-9 scale over 14 days with improved morning energy and sleep latency."
+    }
+  ],
+  "reviews": [
+    {
+      "doctorId": "ahmed",
+      "referenceCode": "AET-104212",
+      "patientName": "Mahmoud K.",
+      "isAnonymous": false,
+      "rating": 5,
+      "communicationRating": 5,
+      "punctualityRating": 5,
+      "environmentRating": 5,
+      "visitType": "IN_PERSON",
+      "comment": "Dr. Ahmed explained every detail of my nerve study calmly and recommended conservative splinting before considering surgery. Honest and reassuring.",
+      "doctorReply": "Thank you Mahmoud. Our priority is always the least invasive path that restores comfort safely.",
+      "verified": true,
+      "helpfulCount": 12
+    },
+    {
+      "doctorId": "ahmed",
+      "patientName": "Tarek M.",
+      "isAnonymous": false,
+      "rating": 5,
+      "communicationRating": 5,
+      "punctualityRating": 5,
+      "environmentRating": 5,
+      "visitType": "IN_PERSON",
+      "comment": "Every step of my lumbar MRI was reviewed slice by slice before discussing microdiscectomy. Recovery has been smooth and structured.",
+      "verified": true,
+      "helpfulCount": 9
+    },
+    {
+      "doctorId": "ahmed",
+      "patientName": "Heba S.",
+      "isAnonymous": false,
+      "rating": 5,
+      "communicationRating": 5,
+      "punctualityRating": 4,
+      "environmentRating": 5,
+      "visitType": "VIRTUAL",
+      "comment": "Booked an online MRI second opinion from Alexandria. Saved us an unnecessary surgery and gave a clear physiotherapy plan.",
+      "verified": true,
+      "helpfulCount": 7
+    },
+    {
+      "doctorId": "ebrahim",
+      "referenceCode": "AET-209101",
+      "patientName": "Nadia M.",
+      "isAnonymous": true,
+      "rating": 5,
+      "communicationRating": 5,
+      "punctualityRating": 5,
+      "environmentRating": 5,
+      "visitType": "VIRTUAL",
+      "comment": "Having a written 30-day roadmap and a 48-hour check-in made all the difference. I felt heard without ever feeling rushed.",
+      "doctorReply": "Wishing you steady calm and progress along your 30-day roadmap.",
+      "verified": true,
+      "helpfulCount": 14
+    },
+    {
+      "doctorId": "ebrahim",
+      "patientName": "Family Caregiver · Sheikh Zayed",
+      "isAnonymous": true,
+      "rating": 5,
+      "communicationRating": 5,
+      "punctualityRating": 5,
+      "environmentRating": 5,
+      "visitType": "IN_PERSON",
+      "comment": "With our son's consent, Dr. Ebrahim guided our whole family on how to support him respectfully while protecting his privacy.",
+      "verified": true,
+      "helpfulCount": 11
+    },
+    {
+      "doctorId": "ebrahim",
+      "patientName": "Youssef A.",
+      "isAnonymous": false,
+      "rating": 5,
+      "communicationRating": 5,
+      "punctualityRating": 5,
+      "environmentRating": 5,
+      "visitType": "VIRTUAL",
+      "comment": "Very respectful, evidence-based approach to panic attacks and CBT. Sound-insulated privacy and seamless telehealth.",
+      "verified": false,
+      "helpfulCount": 6
+    }
+  ],
+  "inquiries": [
+    {
+      "doctorId": "ebrahim",
+      "forWhom": "Myself",
+      "concernTags": "Anxiety / Panic, Sleep / Burnout",
+      "story": "Experiencing recurring evening panic episodes and trouble unwinding after work over the past 6 weeks.",
+      "locale": "en",
+      "status": "NEW"
+    }
+  ]
+}
+

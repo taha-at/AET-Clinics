@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "buildCommand": "npx prisma generate && (test -n \"$DATABASE_URL\" && npx prisma db push || true) && next build"
+}
+

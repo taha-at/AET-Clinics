@@ -1,0 +1,171 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Clinic {
+  id      String   @id
+  name    String
+  address String
+  phone   String
+  doctors Doctor[]
+}
+
+model Doctor {
+  id                 String          @id
+  slug               String          @unique
+  nameEn             String
+  nameAr             String
+  titleEn            String
+  titleAr            String
+  specialty          String
+  phone              String
+  whatsapp           String
+  consultationFeeEgp Int
+  clinicId           String
+  clinic             Clinic          @relation(fields: [clinicId], references: [id])
+  patients           Patient[]
+  appointments       Appointment[]
+  records            MedicalRecord[]
+  reviews            Review[]
+  inquiries          PathInquiry[]
+}
+
+model Patient {
+  id            String         @id
+  doctorId      String
+  doctor        Doctor         @relation(fields: [doctorId], references: [id])
+  name          String
+  initials      String
+  age           Int            @default(35)
+  gender        String         @default("Not specified")
+  dob           String         @default("Pending intake")
+  phone         String
+  email         String         @default("Not provided")
+  condition     String
+  status        String         @default("Under Assessment")
+  lastVisit     String
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  appointments  Appointment[]
+  notes         ClinicalNote[]
+  prescriptions Prescription[]
+  records       MedicalRecord[]
+
+  @@index([doctorId, createdAt])
+}
+
+model Appointment {
+  id            String   @id @default(cuid())
+  referenceCode String   @unique
+  doctorId      String
+  doctor        Doctor   @relation(fields: [doctorId], references: [id])
+  patientId     String
+  patient       Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  patientName   String
+  phone         String
+  email         String?
+  specialty     String
+  format        String   // "IN_PERSON" | "VIRTUAL"
+  visitReason   String
+  dateStr       String
+  timeSlot      String   // "morning" | "afternoon" | "evening"
+  timeLabel     String
+  notes         String?
+  status        String   @default("AWAITING_CHECKIN") // "AWAITING_CHECKIN" | "CONFIRMED" | "COMPLETED" | "CANCELLED"
+  source        String   @default("WEB_BOOKING") // "WEB_BOOKING" | "CLINIC_DESK"
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  review        Review?
+
+  @@index([doctorId, dateStr, timeSlot])
+  @@index([referenceCode])
+}
+
+model Review {
+  id                  String       @id @default(cuid())
+  doctorId            String
+  doctor              Doctor       @relation(fields: [doctorId], references: [id])
+  appointmentId       String?      @unique
+  appointment         Appointment? @relation(fields: [appointmentId], references: [id], onDelete: SetNull)
+  referenceCode       String?
+  patientName         String
+  isAnonymous         Boolean      @default(false)
+  rating              Int
+  communicationRating Int          @default(5)
+  punctualityRating   Int          @default(5)
+  environmentRating   Int          @default(5)
+  visitType           String       @default("IN_PERSON") // "IN_PERSON" | "VIRTUAL"
+  comment             String
+  doctorReply         String?
+  doctorRepliedAt     DateTime?
+  verified            Boolean      @default(false)
+  approved            Boolean      @default(true)
+  helpfulCount        Int          @default(0)
+  createdAt           DateTime     @default(now())
+
+  @@index([doctorId, approved, createdAt])
+}
+
+model ClinicalNote {
+  id              String   @id @default(cuid())
+  patientId       String
+  patient         Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  title           String
+  body            String
+  author          String
+  attachmentLabel String?
+  createdAt       DateTime @default(now())
+
+  @@index([patientId, createdAt])
+}
+
+model Prescription {
+  id           String   @id @default(cuid())
+  patientId    String
+  patient      Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  medication   String
+  dosage       String
+  instructions String
+  prescribedBy String
+  prescribedAt String
+  createdAt    DateTime @default(now())
+
+  @@index([patientId, createdAt])
+}
+
+model MedicalRecord {
+  id        String   @id @default(cuid())
+  doctorId  String
+  doctor    Doctor   @relation(fields: [doctorId], references: [id])
+  patientId String
+  patient   Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  title     String
+  type      String   // "Imaging / MRI" | "Radiology" | "Lab Report" | "Diagnostic Study" | "Assessment"
+  icon      String
+  dateLabel String
+  sizeLabel String
+  status    String
+  summary   String
+  createdAt DateTime @default(now())
+
+  @@index([doctorId, createdAt])
+}
+
+model PathInquiry {
+  id          String   @id @default(cuid())
+  doctorId    String
+  doctor      Doctor   @relation(fields: [doctorId], references: [id])
+  forWhom     String
+  concernTags String   @default("")
+  story       String
+  locale      String   @default("en")
+  status      String   @default("NEW") // "NEW" | "REVIEWED" | "CONVERTED"
+  createdAt   DateTime @default(now())
+
+  @@index([doctorId, status, createdAt])
+}
